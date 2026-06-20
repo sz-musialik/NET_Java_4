@@ -17,4 +17,4 @@ W pliku znajdują się dane takie jak nastrój użytkownika piszącego tweeta, o
 Po wytrenowaniu modelu należało utworzyć nową podstronę, która na podstawie input tekstowego od użytkownika będzie wypisywać przewidziany przez model nastrój.
 
 ## Uruchomienie projektu
-Aby uruchomić należy wykorzystać oprogramownie Visual Studio, które umożliwia uruchomienie aplikacji zieloną strzałką **Start Debugging** przy użyciu protokołu **https**. Zmiany w kodzie można aplikować bez wyłączania programu stosując przycisk **Hot Reload** (symbol czerwonego płomienia).
+Aby uruchomić projekt należy wykorzystać oprogramownie Visual Studio, które umożliwia uruchomienie aplikacji zieloną strzałką **Start Debugging** przy użyciu protokołu **https**. Zmiany w kodzie można aplikować bez wyłączania programu stosując przycisk **Hot Reload** (symbol czerwonego płomienia).
