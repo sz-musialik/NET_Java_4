@@ -1,0 +1,58 @@
+﻿@page "/sentiment"
+@rendermode InteractiveServer
+@using Microsoft.Extensions.ML
+@using BlazorApp1
+@* @inject PredictionEnginePool<MLModel.ModelInput, MLModel.ModelOutput> PredictionPool *@
+
+<PageTitle>Emotions prediction</PageTitle>
+
+<h1>How do you feel today?</h1>
+
+<div class="mb-3">
+    <input class="form-control" @bind="userInput" placeholder="Describe your feelings..." />
+</div>
+
+<button class="btn btn-primary" @onclick="AnalyzeSentiment">Analyze my feelings</button>
+
+<div class="mt-4">
+    @if (prediction != null)
+    {
+        <h3>Results:</h3>
+        <p><strong>Predicted Label:</strong> @prediction.PredictedLabel</p>
+
+        <p><strong>Confidence:</strong> @GetConfidence() %</p>
+
+        @* <hr /> *@
+        @* <h5>All scores:</h5> *@
+        @* <ul> *@
+        @*     @for (int i = 0; i < prediction.Score.Length; i++) *@
+        @*     { *@
+        @*         <li>Label @prediction.Features[i]: @(Math.Round(prediction.Score[i] * 100, 2))%</li> *@
+        @*     } *@
+        @* </ul> *@
+    }
+</div>
+
+@code {
+    private string userInput = "";
+    private MLModel.ModelOutput? prediction;
+
+    private void AnalyzeSentiment()
+    {
+        if (!string.IsNullOrWhiteSpace(userInput))
+        {
+            var input = new MLModel.ModelInput { Selected_text = userInput };
+            // Klasa MLModel została wygenerowana przez Model Builder i zawiera statyczną metodę Predict
+            prediction = MLModel.Predict(input);
+            // prediction = PredictionPool.Predict(input);
+        }
+    }
+
+    private string GetConfidence()
+    {
+        if (prediction?.Score == null || prediction.Score.Length == 0) return "0";
+
+        float maxScore = prediction.Score.Max();
+        return Math.Round(maxScore * 100, 2).ToString();
+    }
+}

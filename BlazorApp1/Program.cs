@@ -1,5 +1,7 @@
+using BlazorApp1;
 using BlazorApp1.Components;
 using Microsoft.AspNetCore.Authentication.Certificate;
+using Microsoft.Extensions.ML;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -10,6 +12,9 @@ builder.Services.AddRazorComponents()
 builder.Services.AddAuthentication(
     CertificateAuthenticationDefaults.AuthenticationScheme)
     .AddCertificate();
+
+//builder.Services.AddPredictionEnginePool<MLModel.ModelInput, MLModel.ModelOutput>()
+//    .FromFile("MLModel.zip");
 
 var app = builder.Build();
 
